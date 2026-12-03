@@ -21,5 +21,6 @@ def suche_spieler(kader, name):
     for x in kader:
         if x["name"] == name:
             return x
-
+    else:
+        return None
 print(suche_spieler(kader, "Ben"))
