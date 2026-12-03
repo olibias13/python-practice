@@ -10,5 +10,14 @@ kader = [
     {"name": "Tom", "position": "Mittelfeld"},
     {"name": "Leo", "position": "Sturm"},
 ]
+# for x in kader:
+#     print(f"{x["name"]} spielt {x["position"]}")
+
+anzahl = {}
+
 for x in kader:
-    print(f"{x["name"]} spielt {x["position"]}")
+    if x["position"] in anzahl:
+        anzahl[x["position"]] += 1
+    else:
+        anzahl[x["position"]] = 1
+print(anzahl)
