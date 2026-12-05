@@ -20,18 +20,23 @@ staffliste =[]
     
 auswahl = 0
 
-with open ("spieler.txt", "r") as datei:
-     for zeile in datei:
-          teile = zeile.strip().split(";")
-          spielerliste.append(Spieler(teile[0], int(teile[1]), teile[2]))
-          print(teile)
+try:
+    with open ("spieler.txt", "r") as datei:
+        for zeile in datei:
+            teile = zeile.strip().split(";")
+            spielerliste.append(Spieler(teile[0], int(teile[1]), teile[2]))
+            print(teile)
+except FileNotFoundError:
+     print("Noch keine Spieler gespeichert, mit Option 2 kannst du einen anlegen..")
 
-with open ("staff.txt", "r") as datei:
-     for zeile in datei:
-           teile = zeile.strip().split(";")
-           staffliste.append(Staff(teile[0], int(teile[1]), teile[2]))
-           print(teile)
-
+try:
+    with open ("staff.txt", "r") as datei:
+        for zeile in datei:
+            teile = zeile.strip().split(";")
+            staffliste.append(Staff(teile[0], int(teile[1]), teile[2]))
+            print(teile)
+except FileNotFoundError:
+     print("Noch kein Staff gespeichert, mit Option 6 kannst du Staff hinzufügen.")
           
           
           
@@ -93,8 +98,10 @@ while auswahl != "7":
               if gesucht == x.position:
                 print(x.anzeigen())            
     elif auswahl == "5":
-         for x in staffliste:
-              print(x.anzeigen())
+        if len(staffliste) == 0:
+            print("Noch kein Staff angelegt, mit Option 6 kannst du einen Staff-Member anlegen.")
+        for x in staffliste:
+                    print(x.anzeigen())
     elif auswahl =="6":
         print("Was ist der Name des Staff Members:")
         name = input()
