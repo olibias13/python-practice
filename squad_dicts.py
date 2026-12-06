@@ -39,7 +39,7 @@ def find_players(players, name):
             return (player)
     return None
 
-#function to find staff members 
+#function to load staff file
 def load_staff():
     try:
         stafflist = []
@@ -51,9 +51,26 @@ def load_staff():
         print("File not found.")
     return(stafflist)
 
+#function to show staff members in file
 def show_staff(staff):
     for staff_member in staff:
         print(f"{staff_member["name"]} | {staff_member["age"]} | {staff_member["position"]}")
+
+#add staff members
+def add_staff(staff):
+    print("What is his/her name?")
+    name = input()
+    print("How old is he/she?")
+    try:
+        age = int(input())
+        print("What is his/her position?")
+        position = input()
+        staff.append({"name": name, "age": int(age), "position": position})
+        with open ("staff.txt", "a") as file:
+            file.write(f"{name};{age};{position}\n")
+    except ValueError:
+        print("You did not input a number")
+
 
 
 players = load_players()
@@ -61,13 +78,14 @@ staff = load_staff()
 choice = 0
 
 # Menu to choose which function to execute
-while choice != "5":
+while choice != "6":
     print("What do you wanna do?")
     print("1 - Show players")
     print("2 - Add players")
     print("3 - Find specific player")
-    print("4 - Show all staff members")
-    print("5 - Exit")
+    print("4 - Show all Staff-members")
+    print("5 - Add Staff-Member")
+    print("6 - Exit")
     choice = input()
     if choice == "1":
         show_players(players)
@@ -83,7 +101,9 @@ while choice != "5":
             print(f"{result["name"]} | {result["age"]} | {result["position"]}")
     elif choice == "4":
         show_staff(staff)
-    elif choice != "5":
+    elif choice == "5":
+        add_staff(staff)
+    elif choice != "6":
         print("Wrong input")
 else:
     print("Programm closed")
