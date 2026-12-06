@@ -37,19 +37,37 @@ def find_players(players, name):
     for player in players:
         if name == player["name"]:
             return (player)
-    # else:
-    #     print("Player not found")
+    return None
+
+#function to find staff members 
+def load_staff():
+    try:
+        stafflist = []
+        with open ("staff.txt", "r") as file:
+            for line in file:
+                parts = line.strip().split(";")
+                stafflist.append({"name": parts[0], "age": int(parts[1]), "position": parts[2]})
+    except FileNotFoundError:
+        print("File not found.")
+    return(stafflist)
+
+def show_staff(staff):
+    for staff_member in staff:
+        print(f"{staff_member["name"]} | {staff_member["age"]} | {staff_member["position"]}")
+
 
 players = load_players()
+staff = load_staff()
 choice = 0
 
 # Menu to choose which function to execute
-while choice != "4":
+while choice != "5":
     print("What do you wanna do?")
     print("1 - Show players")
     print("2 - Add players")
     print("3 - Find specific player")
-    print("4 - Exit")
+    print("4 - Show all staff members")
+    print("5 - Exit")
     choice = input()
     if choice == "1":
         show_players(players)
@@ -63,7 +81,9 @@ while choice != "4":
             print("Player not found.")
         else:
             print(f"{result["name"]} | {result["age"]} | {result["position"]}")
-    elif choice != "4":
+    elif choice == "4":
+        show_staff(staff)
+    elif choice != "5":
         print("Wrong input")
 else:
     print("Programm closed")
