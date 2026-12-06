@@ -34,6 +34,21 @@ def add_players(players):
     except ValueError:
         print("You didn't input a number.")
 
+def find_players(players, name):
+    for player in players:
+        if name == player["name"]:
+            return (player)
+    # else:
+    #     print("Player not found")
+print("What is the players name?")
+name = input()
+result = find_players(players, name)
+if result == None:
+    print("Player not found.")
+else:
+    print(f"{result["name"]} | {result["age"]} | {result["position"]}")
+
+
 
 
 add_players(players)
