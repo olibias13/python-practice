@@ -71,6 +71,15 @@ def add_staff(staff):
     except ValueError:
         print("You did not input a number")
 
+def count_positions(players):
+    count = {}
+    for player in players:
+        if player["position"] in count:
+            count[player["position"]] += 1
+        else:
+            count[player["position"]] = 1
+    return(count)
+
 
 
 players = load_players()
@@ -78,14 +87,15 @@ staff = load_staff()
 choice = 0
 
 # Menu to choose which function to execute
-while choice != "6":
+while choice != "7":
     print("What do you wanna do?")
     print("1 - Show players")
     print("2 - Add players")
     print("3 - Find specific player")
     print("4 - Show all Staff-members")
     print("5 - Add Staff-Member")
-    print("6 - Exit")
+    print("6 - Count players per postion")
+    print("7 - Exit")
     choice = input()
     if choice == "1":
         show_players(players)
@@ -103,7 +113,11 @@ while choice != "6":
         show_staff(staff)
     elif choice == "5":
         add_staff(staff)
-    elif choice != "6":
+    elif choice == "6":
+        result = count_positions(players)
+        for position, count in result.items():
+            print(f"{position}: {count}")
+    elif choice != "7":
         print("Wrong input")
 else:
     print("Programm closed")
