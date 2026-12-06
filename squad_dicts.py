@@ -17,8 +17,6 @@ def show_players(players):
     for player in players:
         print(f"{player["name"]} | {player["age"]} | {player["position"]}")
     
-players = load_players()
-
 # function to add players to the file
 def add_players(players):
     print("What is the players name?")
@@ -34,23 +32,48 @@ def add_players(players):
     except ValueError:
         print("You didn't input a number.")
 
+# function to find players 
 def find_players(players, name):
     for player in players:
         if name == player["name"]:
             return (player)
     # else:
     #     print("Player not found")
-print("What is the players name?")
-name = input()
-result = find_players(players, name)
-if result == None:
-    print("Player not found.")
+
+players = load_players()
+choice = 0
+
+# Menu to choose which function to execute
+while choice != "4":
+    print("What do you wanna do?")
+    print("1 - Show players")
+    print("2 - Add players")
+    print("3 - Find specific player")
+    print("4 - Exit")
+    choice = input()
+    if choice == "1":
+        show_players(players)
+    elif choice == "2":
+        add_players(players)
+    elif choice == "3":
+        print("What is the players name?")
+        name = input()
+        result = find_players(players, name)
+        if result == None:
+            print("Player not found.")
+        else:
+            print(f"{result["name"]} | {result["age"]} | {result["position"]}")
+    elif choice != "4":
+        print("Wrong input")
 else:
-    print(f"{result["name"]} | {result["age"]} | {result["position"]}")
+    print("Programm closed")
+# add_players(players)
+# show_players(players)
+
+# find player 
 
 
 
 
-add_players(players)
-show_players(players)
+
 # print(load_players())
