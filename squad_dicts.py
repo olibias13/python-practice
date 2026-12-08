@@ -1,5 +1,4 @@
 
-
 # Define function to read players from a file
 def load_players():
     try:
@@ -81,53 +80,53 @@ def count_positions(players):
     return(count)
 
 
+if __name__ == "__main__":
+    players = load_players()
+    staff = load_staff()
+    choice = 0
 
-players = load_players()
-staff = load_staff()
-choice = 0
+    # Menu to choose which function to execute
+    while choice != "7":
+        print("What do you wanna do?")
+        print("1 - Show players")
+        print("2 - Add players")
+        print("3 - Find specific player")
+        print("4 - Show all Staff-members")
+        print("5 - Add Staff-Member")
+        print("6 - Count players per postion")
+        print("7 - Exit")
+        choice = input()
+        if choice == "1":
+            show_players(players)
+        elif choice == "2":
+            add_players(players)
+        elif choice == "3":
+            print("What is the players name?")
+            name = input()
+            result = find_players(players, name)
+            if result == None:
+                print("Player not found.")
+            else:
+                print(f"{result["name"]} | {result["age"]} | {result["position"]}")
+        elif choice == "4":
+            show_staff(staff)
+        elif choice == "5":
+            add_staff(staff)
+        elif choice == "6":
+            result = count_positions(players)
+            for position, count in result.items():
+                print(f"{position}: {count}")
+        elif choice != "7":
+            print("Wrong input")
+    else:
+        print("Programm closed")
+    # add_players(players)
+    # show_players(players)
 
-# Menu to choose which function to execute
-while choice != "7":
-    print("What do you wanna do?")
-    print("1 - Show players")
-    print("2 - Add players")
-    print("3 - Find specific player")
-    print("4 - Show all Staff-members")
-    print("5 - Add Staff-Member")
-    print("6 - Count players per postion")
-    print("7 - Exit")
-    choice = input()
-    if choice == "1":
-        show_players(players)
-    elif choice == "2":
-        add_players(players)
-    elif choice == "3":
-        print("What is the players name?")
-        name = input()
-        result = find_players(players, name)
-        if result == None:
-            print("Player not found.")
-        else:
-            print(f"{result["name"]} | {result["age"]} | {result["position"]}")
-    elif choice == "4":
-        show_staff(staff)
-    elif choice == "5":
-        add_staff(staff)
-    elif choice == "6":
-        result = count_positions(players)
-        for position, count in result.items():
-            print(f"{position}: {count}")
-    elif choice != "7":
-        print("Wrong input")
-else:
-    print("Programm closed")
-# add_players(players)
-# show_players(players)
-
-# find player 
-
-
+    # find player 
 
 
 
-# print(load_players())
+
+
+    # print(load_players())
