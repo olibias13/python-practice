@@ -1,8 +1,14 @@
 from modules import random_player
-from squad_dicts import load_players
+import squad_dicts
+
 
 staffliste = ["Kaye", "Scott", "Edsa"]
 
-print(random_player(staffliste))
+# print(random_player(staffliste))
 
-print(load_players())
+players = squad_dicts.load_players()
+
+result = squad_dicts.count_positions(players)
+
+for position, count in result.items():
+    print(f"{position}: {count}")
