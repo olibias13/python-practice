@@ -86,12 +86,16 @@ def count_positions(players):
             count[player["position"]] = 1
     return(count)
 
+def get_names(players):
+    names = [player["name"] for player in players]
+    return names
+
 
 if __name__ == "__main__":
     players = load_players()
+    print(get_names(players))
     staff = load_staff()
     choice = 0
-
     # Menu to choose which function to execute
     while choice != "7":
         print("What do you wanna do?")
