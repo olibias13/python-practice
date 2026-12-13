@@ -1,9 +1,16 @@
+from pathlib import Path 
+
+# Build file paths from the script's folder,
+# so the program works no matter which directory it is started from.
+skript = Path(__file__)
+skript_spieler = skript.parent / "spieler.txt"
+skript_staff = skript.parent / "staff.txt"
 
 # Define function to read players from a file
 def load_players():
     try:
         playerlist = []
-        with open ("spieler.txt", "r") as file:
+        with open (skript_spieler, "r") as file:
             for line in file:
                 parts = line.strip().split(";")
                 playerlist.append({"name": parts[0], "age": int(parts[1]), "position": parts[2]})
@@ -26,7 +33,7 @@ def add_players(players):
         print("What position does he play?")
         position = input()
         players.append({"name": name, "age": int(age), "position": position})
-        with open ("spieler.txt", "a") as file:
+        with open (skript_spieler, "a") as file:
                 file.write(f"{name};{(age)};{position}\n")
     except ValueError:
         print("You didn't input a number.")
@@ -42,7 +49,7 @@ def find_players(players, name):
 def load_staff():
     try:
         stafflist = []
-        with open ("staff.txt", "r") as file:
+        with open (skript_staff, "r") as file:
             for line in file:
                 parts = line.strip().split(";")
                 stafflist.append({"name": parts[0], "age": int(parts[1]), "position": parts[2]})
@@ -65,7 +72,7 @@ def add_staff(staff):
         print("What is his/her position?")
         position = input()
         staff.append({"name": name, "age": int(age), "position": position})
-        with open ("staff.txt", "a") as file:
+        with open (skript_staff, "a") as file:
             file.write(f"{name};{age};{position}\n")
     except ValueError:
         print("You did not input a number")
